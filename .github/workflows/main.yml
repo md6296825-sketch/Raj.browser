@@ -36,10 +36,8 @@ jobs:
             sed -i '/foojay-resolver-convention/d' settings.gradle.kts
           fi
 
-          if [ ! -f "app/google-services.json" ]; then
-            mkdir -p app
-            echo '{"project_info":{"project_number":"1234567890","project_id":"dummy-app","storage_bucket":"dummy-app.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:1234567890:android:abcdef123456","android_client_info":{"package_name":"com.example.browser"}},"api_key":[{"current_key":"AIzaSyDummyKey1234567890"}]}],"configuration_version":"1"}' > app/google-services.json
-          fi
+          mkdir -p app
+          echo '{"project_info":{"project_number":"1234567890","project_id":"dummy-app","storage_bucket":"dummy-app.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:1234567890:android:abcdef123456","android_client_info":{"package_name":"com.aistudio.kalabrowser.qvmnkp"}},"api_key":[{"current_key":"AIzaSyDummyKey1234567890"}]}],"configuration_version":"1"}' > app/google-services.json
 
           mkdir -p debug
           if [ ! -f "debug/debug.keystore" ]; then
