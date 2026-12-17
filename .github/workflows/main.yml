@@ -26,17 +26,14 @@ jobs:
         run: |
           mkdir -p app_src
           unzip -q "kala-browser new (2).zip" -d app_src
-          ls -la app_src
 
-      - name: Locate project root & build APK
+      - name: Fix plugin & Build APK
         run: |
           PROJECT_DIR=$(find app_src -maxdepth 3 -name "gradlew" -printf '%h\n' | head -n 1)
-          if [ -z "$PROJECT_DIR" ]; then
-            echo "Error: gradlew not found inside kala-browser new (2).zip"
-            exit 1
-          fi
-          echo "Using project directory: $PROJECT_DIR"
           cd "$PROJECT_DIR"
+          if [ -f "settings.gradle.kts" ]; then
+            sed -i 's/id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"//g' settings.gradle.kts
+          fi
           chmod +x gradlew
           ./gradlew assembleDebug
 
